@@ -38,6 +38,21 @@ int GetIniInt(const wchar_t* section, const wchar_t* key, int default_value) {
                                                   GetIniPath().c_str()));
 }
 
+// `GetPrivateProfileIntW` reads only integers, and the scrolling numbers want
+// fractions.
+double GetIniDouble(const wchar_t* section,
+                    const wchar_t* key,
+                    double default_value) {
+  const std::wstring text = GetIniString(section, key);
+  if (text.empty()) {
+    return default_value;
+  }
+  const wchar_t* begin = text.c_str();
+  wchar_t* end = nullptr;
+  const double value = std::wcstod(begin, &end);
+  return end != begin ? value : default_value;
+}
+
 bool GetIniBool(const wchar_t* section,
                 const wchar_t* key,
                 bool default_value) {

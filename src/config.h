@@ -25,6 +25,17 @@ struct Config {
   bool managed_updates = GetIniBool(L"general", L"managed_updates", false);
   bool debug_log = GetIniBool(L"general", L"debug_log", false);
 
+  // Chromium's "Windows Scrolling Personality", which Chrome 133 removed: the
+  // wheel scrolls a share of the scroller, with an impulse animation.
+  bool scroll_personality = GetIniBool(L"scroll", L"enabled", true);
+  double scroll_percent = GetIniDouble(L"scroll", L"percent", 0.05);
+  double scroll_min_pixels = GetIniDouble(L"scroll", L"min_pixels", 40);
+  double scroll_max_view_ratio =
+      GetIniDouble(L"scroll", L"max_view_ratio", 0.85);
+  double scroll_decay_power = GetIniDouble(L"scroll", L"decay_power", 2.6);
+  int scroll_duration_ms = GetIniInt(L"scroll", L"duration_ms", 250);
+  int scroll_fps = GetIniInt(L"scroll", L"fps", 60);
+
   bool keep_last_tab = GetIniBool(L"tabs", L"keep_last_tab", true);
   bool double_click_close = GetIniBool(L"tabs", L"double_click_close", true);
   bool right_click_close = GetIniBool(L"tabs", L"right_click_close", false);

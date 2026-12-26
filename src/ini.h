@@ -12,6 +12,9 @@ std::wstring GetIniString(const wchar_t* section,
                           const wchar_t* key,
                           const wchar_t* default_value = L"");
 int GetIniInt(const wchar_t* section, const wchar_t* key, int default_value);
+double GetIniDouble(const wchar_t* section,
+                    const wchar_t* key,
+                    double default_value);
 bool GetIniBool(const wchar_t* section, const wchar_t* key, bool default_value);
 
 // Returns the lines of `section` as they are written.
