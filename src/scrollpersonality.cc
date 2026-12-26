@@ -283,7 +283,7 @@ BOOL CALLBACK SubclassRenderHosts(HWND window, LPARAM) {
 
 BOOL CALLBACK ScanBrowserWindows(HWND window, LPARAM) {
   if (IsBrowserWindow(window)) {
-    ::EnumWindows(&ScanBrowserWindows, 0);
+    ::EnumChildWindows(window, &SubclassRenderHosts, 0);
   }
   return TRUE;
 }
