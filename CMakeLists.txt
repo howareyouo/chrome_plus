@@ -143,6 +143,7 @@ add_library(chrome_plus SHARED
   src/policies.cc
   src/portable.cc
   src/postkey.cc
+  src/scrollpersonality.cc
   src/tabbookmark.cc
   src/tabstrip.cc
   src/uia.cc

@@ -22,6 +22,7 @@
 #include "keymapping.h"
 #include "policies.h"
 #include "portable.h"
+#include "scrollpersonality.h"
 #include "tabbookmark.h"
 #include "update.h"
 #include "upgradenotification.h"
@@ -59,7 +60,7 @@ void LaunchCommands(const std::wstring& get_commands, DWORD wait_ms = 0) {
     // `CREATE_NO_WINDOW` hides the console that `cmd` and console programs
     // share, and GUI programs keep their windows. A command that needs a
     // console opens one with `start "" <command>`. See:
-    // https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags
+    // https://learn.microsoft.com/en-us/windows/win32/processthreadsapi/process-creation-flags
     // `/s` stays out: it strips the quotes around a lone path with spaces,
     // which GetPrivateProfileString has already taken from the INI value. See:
     // https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd
@@ -109,6 +110,9 @@ void ChromePlus() {
 
   // Install input hooks (must be called after all handlers are registered).
   InstallInputHooks();
+
+  // Put Chromium's Windows Scrolling Personality back on the wheel.
+  InstallScrollPersonality();
 
   PatchAboutPage();
 
