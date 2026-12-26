@@ -73,4 +73,21 @@ TEST(WheelUnitsPerPixel, MatchesChromesNotch) {
   EXPECT_DOUBLE_EQ(100.0 * kWheelUnitsPerPixel, static_cast<double>(kWheelDelta));
 }
 
+TEST(NotchPixels, TakesAShareOfTheVisibleScroller) {
+  EXPECT_DOUBLE_EQ(NotchPixels(900.0, 0.15, 40.0, 0.85), 135.0);
+  // A short scroller gets its floor, a tiny percentage never reaches zero.
+  EXPECT_DOUBLE_EQ(NotchPixels(200.0, 0.05, 40.0, 0.85), 40.0);
+}
+
+TEST(NotchPixels, CapsAtTheViewRatioAndFallsBackWithoutMetrics) {
+  EXPECT_DOUBLE_EQ(NotchPixels(900.0, 0.95, 40.0, 0.85), 765.0);
+  EXPECT_DOUBLE_EQ(NotchPixels(0.0, 0.15, 40.0, 0.85), 100.0);
+}
+
+TEST(AccumulateDistance, KeepsWhatEarlierNotchesStillOwed) {
+  EXPECT_DOUBLE_EQ(AccumulateDistance(162.0, 50.0, 1800.0), 212.0);
+  EXPECT_DOUBLE_EQ(AccumulateDistance(162.0, -10.0, 1800.0), 162.0);
+  EXPECT_DOUBLE_EQ(AccumulateDistance(162.0, 5000.0, 1800.0), 1800.0);
+}
+
 }  // namespace

@@ -37,4 +37,38 @@ inline long BiasDelta(long delta) {
   return delta;
 }
 
+// The wheel distance of one notch, in pixels: a share of the visible
+// scroller height (the viewport), never the whole document, so a notch means
+// the same thing on a short page and a long one. `view_height` of 0 means
+// UI Automation has not answered yet and falls back to Chrome's 100 pixels.
+inline double NotchPixels(double view_height,
+                          double percent,
+                          double min_pixels,
+                          double max_view_ratio) {
+  if (view_height <= 0) {
+    return 100.0;
+  }
+  double pixels = percent * view_height;
+  if (pixels > view_height * max_view_ratio) {
+    pixels = view_height * max_view_ratio;
+  }
+  if (pixels < min_pixels) {
+    pixels = min_pixels;
+  }
+  return pixels;
+}
+
+// A notch that arrives before the last animation finished keeps what the old
+// animation still owed, so quick notches add up instead of dropping the tail
+// of each one. `max_distance` keeps a long spin from running away.
+inline double AccumulateDistance(double fresh,
+                                 double unsent_from_before,
+                                 double max_distance) {
+  double total = fresh + (unsent_from_before > 0 ? unsent_from_before : 0.0);
+  if (total > max_distance) {
+    total = max_distance;
+  }
+  return total;
+}
+
 #endif  // CHROME_PLUS_SRC_SCROLLPERSONALITY_H_

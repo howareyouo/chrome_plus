@@ -28,7 +28,7 @@ struct Config {
   // Chromium's "Windows Scrolling Personality", which Chrome 133 removed: the
   // wheel scrolls a share of the scroller, with an impulse animation.
   bool scroll_personality = GetIniBool(L"scroll", L"enabled", true);
-  double scroll_percent = GetIniDouble(L"scroll", L"percent", 0.05);
+  double scroll_percent = GetIniDouble(L"scroll", L"percent", 0.15);
   double scroll_min_pixels = GetIniDouble(L"scroll", L"min_pixels", 40);
   double scroll_max_view_ratio =
       GetIniDouble(L"scroll", L"max_view_ratio", 0.85);

@@ -39,8 +39,7 @@ constexpr ULONGLONG kProbeIntervalMs = 400;
 
 // What UI Automation says about one renderer host.
 struct Metrics {
-  double view_height = 0;      // pixels of the scroller that show at once
-  double scroller_height = 0;  // pixels of the whole scroller
+  double view_height = 0;  // pixels of the scroller that show at once
   ULONGLONG read_ticks = 0;
 };
 
@@ -78,7 +77,7 @@ HANDLE g_stop_event = nullptr;
 
 struct Settings {
   bool enabled = false;
-  double percent = 0.05;
+  double percent = 0.15;
   double min_pixels = 40;
   double max_view_ratio = 0.85;
   double decay_power = 2.6;
@@ -164,29 +163,36 @@ void StartScroll(HWND window,
                  LPARAM lparam,
                  const Metrics& metrics,
                  const Settings& settings) {
-  // Without fresh numbers, keep the 100 pixels a notch Chrome scrolls and
-  // animate only the motion.
-  double pixels_per_notch = 100.0;
   const ULONGLONG now = ::GetTickCount64();
   const bool fresh = metrics.read_ticks != 0 &&
                      now - metrics.read_ticks < kFreshMs &&
-                     metrics.scroller_height > 0;
-  if (settings.percent > 0 && fresh) {
-    pixels_per_notch = settings.percent * metrics.scroller_height;
-    // A notch that jumps most of the page reads as a page down rather than
-    // a scroll, so the animation keeps part of the scroller in view.
-    pixels_per_notch = std::min(pixels_per_notch,
-                                metrics.view_height * settings.max_view_ratio);
-    pixels_per_notch = std::max(pixels_per_notch, settings.min_pixels);
-  }
+                     metrics.view_height > 0;
+  const double view_height = fresh ? metrics.view_height : 0;
+  const double pixels_per_notch =
+      NotchPixels(view_height, settings.percent, settings.min_pixels,
+                  settings.max_view_ratio);
 
   const double notches = static_cast<double>(delta) / kWheelDelta;
-  const double distance = notches * pixels_per_notch * kWheelUnitsPerPixel;
+  const double fresh_distance = notches * pixels_per_notch * kWheelUnitsPerPixel;
 
   std::lock_guard<std::mutex> lock(g_mutex);
+  // Distance the earlier animations for this window had not sent yet.
+  double unsent = 0;
+  for (const Animation& old : g_animations) {
+    if (old.window == window && old.active) {
+      unsent += old.distance - old.sent;
+    }
+  }
+  const double max_view = view_height > 0 ? view_height * 2.0 : 2000.0;
+  const double max_distance =
+      std::max(fresh_distance, max_view * kWheelUnitsPerPixel);
+  const double distance =
+      AccumulateDistance(fresh_distance, unsent, max_distance);
+
   for (Animation& animation : g_animations) {
     if (animation.window == window) {
-      // A new notch replaces the one before it, as a second flick would.
+      // The new animation carries what the old one still owed, so the old one
+      // stops here and its frames are never sent twice.
       animation.active = false;
     }
   }
@@ -277,7 +283,7 @@ BOOL CALLBACK SubclassRenderHosts(HWND window, LPARAM) {
 
 BOOL CALLBACK ScanBrowserWindows(HWND window, LPARAM) {
   if (IsBrowserWindow(window)) {
-    ::EnumChildWindows(window, &SubclassRenderHosts, 0);
+    ::EnumWindows(&ScanBrowserWindows, 0);
   }
   return TRUE;
 }
@@ -333,11 +339,11 @@ void ReadMetrics(IUIAutomation* automation, HWND window) {
     }
   }
 
-  // The share of the scroller that is on screen, as Chrome's own scrollbar
-  // shows it.
-  double view_percent = 0;
-  if (FAILED(pattern->get_CurrentVerticalViewSize(&view_percent)) ||
-      view_percent <= 0 || view_percent > 100) {
+  // Only a scroller that can move vertically counts. Its bounding rectangle
+  // is the visible height, which is what the wheel percentage is taken of.
+  VARIANT_BOOL vertically_scrollable = VARIANT_FALSE;
+  if (FAILED(pattern->get_CurrentVerticallyScrollable(&vertically_scrollable)) ||
+      vertically_scrollable != VARIANT_TRUE) {
     return;
   }
 
@@ -349,16 +355,11 @@ void ReadMetrics(IUIAutomation* automation, HWND window) {
   if (view_height < 80) {
     return;
   }
-  const double scroller_height = view_height * 100.0 / view_percent;
-  if (scroller_height < view_height) {
-    return;
-  }
 
   std::lock_guard<std::mutex> lock(g_mutex);
   for (Host& entry : g_hosts) {
     if (entry.window == window) {
       entry.metrics.view_height = view_height;
-      entry.metrics.scroller_height = scroller_height;
       entry.metrics.read_ticks = ::GetTickCount64();
       return;
     }
