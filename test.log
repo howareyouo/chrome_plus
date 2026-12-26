@@ -1,0 +1,211 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.13.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+-- Chrome++ build version: scroll-ci
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/chrome_plus/chrome_plus/build/ninja-x64
+[1/104] Generating CXX dyndep file CMakeFiles\@cmake_cxx_std@synth_0.dir\MinSizeRel\CXX.dd
+[2/104] Generating CXX dyndep file CMakeFiles\@cmake_cxx_std@synth_1.dir\MinSizeRel\CXX.dd
+[3/104] Generating CXX dyndep file CMakeFiles\detours.dir\MinSizeRel\CXX.dd
+[4/98] Scanning D:\a\chrome_plus\chrome_plus\src\command_line.cc for CXX dependencies
+[5/98] Scanning D:\a\chrome_plus\chrome_plus\tests\support\chrome_test.cc for CXX dependencies
+[6/98] Scanning D:\a\chrome_plus\chrome_plus\tests\support\devtools.cc for CXX dependencies
+[7/98] Generating CXX dyndep file CMakeFiles\chrome_plus.dir\MinSizeRel\CXX.dd
+[8/68] Scanning D:\a\chrome_plus\chrome_plus\tests\support\test_chrome.cc for CXX dependencies
+[9/68] Scanning D:\a\chrome_plus\chrome_plus\src\localepak.cc for CXX dependencies
+[10/68] Scanning D:\a\chrome_plus\chrome_plus\src\command_line.cc for CXX dependencies
+[11/68] Scanning D:\a\chrome_plus\chrome_plus\src\keycombo.cc for CXX dependencies
+[12/68] Scanning D:\a\chrome_plus\chrome_plus\src\tabstrip.cc for CXX dependencies
+[13/68] Scanning D:\a\chrome_plus\chrome_plus\tests\appid_test.cc for CXX dependencies
+[14/68] Scanning D:\a\chrome_plus\chrome_plus\src\utils.cc for CXX dependencies
+[15/68] Scanning D:\a\chrome_plus\chrome_plus\tests\command_line_test.cc for CXX dependencies
+[16/68] Scanning D:\a\chrome_plus\chrome_plus\tests\scrollpersonality_test.cc for CXX dependencies
+[17/68] Scanning D:\a\chrome_plus\chrome_plus\tests\localepak_test.cc for CXX dependencies
+[18/68] Generating CXX dyndep file CMakeFiles\chrome_plus_test_support.dir\MinSizeRel\CXX.dd
+[19/68] Scanning D:\a\chrome_plus\chrome_plus\tests\keycombo_test.cc for CXX dependencies
+[20/68] Scanning D:\a\chrome_plus\chrome_plus\tests\tabstrip_test.cc for CXX dependencies
+[21/68] Scanning D:\a\chrome_plus\chrome_plus\tests\browser\about_page_browsertest.cc for CXX dependencies
+[22/68] Scanning D:\a\chrome_plus\chrome_plus\tests\browser\launcher_browsertest.cc for CXX dependencies
+[23/68] Building CXX object googletest\googletest\CMakeFiles\gtest_main.dir\MinSizeRel\src\gtest_main.cc.obj
+[24/68] Scanning D:\a\chrome_plus\chrome_plus\tests\browser\portable_browsertest.cc for CXX dependencies
+[25/68] Scanning D:\a\chrome_plus\chrome_plus\tests\browser\update_browsertest.cc for CXX dependencies
+[26/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\interactive_test.cc for CXX dependencies
+[27/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\chrome_ui.cc for CXX dependencies
+[28/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\keys_interactivetest.cc for CXX dependencies
+[29/68] Generating CXX dyndep file CMakeFiles\chrome_plus_tests.dir\MinSizeRel\CXX.dd
+[30/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\open_in_new_tab_interactivetest.cc for CXX dependencies
+[31/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\page_interactivetest.cc for CXX dependencies
+[32/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\policies_interactivetest.cc for CXX dependencies
+[33/68] Scanning D:\a\chrome_plus\chrome_plus\tests\interactive\tabs_interactivetest.cc for CXX dependencies
+[34/68] Generating CXX dyndep file CMakeFiles\chrome_plus_browser_tests.dir\MinSizeRel\CXX.dd
+[35/68] Generating CXX dyndep file CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\CXX.dd
+[36/68] Building CXX object CMakeFiles\chrome_plus_test_support.dir\MinSizeRel\src\command_line.cc.obj
+[37/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\src\command_line.cc.obj
+[38/68] Building CXX object CMakeFiles\chrome_plus_test_support.dir\MinSizeRel\tests\support\chrome_test.cc.obj
+[39/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\src\localepak.cc.obj
+[40/68] Building CXX object CMakeFiles\chrome_plus_test_support.dir\MinSizeRel\tests\support\devtools.cc.obj
+[41/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\src\keycombo.cc.obj
+[42/68] Building CXX object googletest\googletest\CMakeFiles\gtest.dir\MinSizeRel\src\gtest-all.cc.obj
+[43/68] Linking CXX static library lib\MinSizeRel\gtest.lib
+[44/68] Linking CXX static library lib\MinSizeRel\gtest_main.lib
+[45/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\src\tabstrip.cc.obj
+[46/68] Building CXX object CMakeFiles\chrome_plus_test_support.dir\MinSizeRel\tests\support\test_chrome.cc.obj
+[47/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\tests\appid_test.cc.obj
+[48/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\tests\command_line_test.cc.obj
+[49/68] Linking CXX static library MinSizeRel\chrome_plus_test_support.lib
+[50/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\src\utils.cc.obj
+[51/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\tests\keycombo_test.cc.obj
+[52/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\tests\localepak_test.cc.obj
+[53/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\tests\scrollpersonality_test.cc.obj
+[54/68] Building CXX object CMakeFiles\chrome_plus_tests.dir\MinSizeRel\tests\tabstrip_test.cc.obj
+[55/68] Building CXX object CMakeFiles\chrome_plus_browser_tests.dir\MinSizeRel\tests\browser\about_page_browsertest.cc.obj
+[56/68] Building CXX object CMakeFiles\chrome_plus_browser_tests.dir\MinSizeRel\tests\browser\update_browsertest.cc.obj
+[57/68] Building CXX object CMakeFiles\chrome_plus_browser_tests.dir\MinSizeRel\tests\browser\launcher_browsertest.cc.obj
+[58/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\chrome_ui.cc.obj
+[59/68] Building CXX object CMakeFiles\chrome_plus_browser_tests.dir\MinSizeRel\tests\browser\portable_browsertest.cc.obj
+[60/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\keys_interactivetest.cc.obj
+[61/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\interactive_test.cc.obj
+[62/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\page_interactivetest.cc.obj
+[63/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\open_in_new_tab_interactivetest.cc.obj
+[64/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\policies_interactivetest.cc.obj
+[65/68] Building CXX object CMakeFiles\chrome_plus_interactive_tests.dir\MinSizeRel\tests\interactive\tabs_interactivetest.cc.obj
+[66/68] Linking CXX executable MinSizeRel\chrome_plus_tests.exe
+[67/68] Linking CXX executable MinSizeRel\chrome_plus_interactive_tests.exe
+[68/68] Linking CXX executable MinSizeRel\chrome_plus_browser_tests.exe
+Running main() from D:\a\chrome_plus\chrome_plus\googletest\googletest\src\gtest_main.cc
+[==========] Running 46 tests from 12 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from IsWebAppIdTest
+[ RUN      ] IsWebAppIdTest.KeepsOnlyWebAppIds
+[       OK ] IsWebAppIdTest.KeepsOnlyWebAppIds (0 ms)
+[----------] 1 test from IsWebAppIdTest (0 ms total)
+
+[----------] 13 tests from GetBrowserArgsTest
+[ RUN      ] GetBrowserArgsTest.AddsPortable
+[       OK ] GetBrowserArgsTest.AddsPortable (0 ms)
+[ RUN      ] GetBrowserArgsTest.KeepsConfiguredSwitchesWhole
+[       OK ] GetBrowserArgsTest.KeepsConfiguredSwitchesWhole (0 ms)
+[ RUN      ] GetBrowserArgsTest.MergesDisableFeaturesIntoOneSwitch
+[       OK ] GetBrowserArgsTest.MergesDisableFeaturesIntoOneSwitch (0 ms)
+[ RUN      ] GetBrowserArgsTest.AddsConfiguredDirectories
+[       OK ] GetBrowserArgsTest.AddsConfiguredDirectories (0 ms)
+[ RUN      ] GetBrowserArgsTest.LauncherDirectoriesWin
+[       OK ] GetBrowserArgsTest.LauncherDirectoriesWin (0 ms)
+[ RUN      ] GetBrowserArgsTest.QuotesOnlyArgumentsWithSpaces
+[       OK ] GetBrowserArgsTest.QuotesOnlyArgumentsWithSpaces (0 ms)
+[ RUN      ] GetBrowserArgsTest.DirectoryCanEndWithABackslash
+[       OK ] GetBrowserArgsTest.DirectoryCanEndWithABackslash (0 ms)
+[ RUN      ] GetBrowserArgsTest.QuotationMarksInTheCommandLineStay
+[       OK ] GetBrowserArgsTest.QuotationMarksInTheCommandLineStay (0 ms)
+[ RUN      ] GetBrowserArgsTest.ConfiguredValuesCanHaveQuotationMarks
+[       OK ] GetBrowserArgsTest.ConfiguredValuesCanHaveQuotationMarks (0 ms)
+[ RUN      ] GetBrowserArgsTest.ConfiguredValuesCanEndWithABackslash
+[       OK ] GetBrowserArgsTest.ConfiguredValuesCanEndWithABackslash (0 ms)
+[ RUN      ] GetBrowserArgsTest.ConfiguredSwitchesCanBeQuotedWhole
+[       OK ] GetBrowserArgsTest.ConfiguredSwitchesCanBeQuotedWhole (0 ms)
+[ RUN      ] GetBrowserArgsTest.KeepsSingleArgumentVerbatim
+[       OK ] GetBrowserArgsTest.KeepsSingleArgumentVerbatim (0 ms)
+[ RUN      ] GetBrowserArgsTest.KeepsArgumentsAfterSentinelLast
+[       OK ] GetBrowserArgsTest.KeepsArgumentsAfterSentinelLast (0 ms)
+[----------] 13 tests from GetBrowserArgsTest (0 ms total)
+
+[----------] 2 tests from GetSwitchValueTest
+[ RUN      ] GetSwitchValueTest.ReadsSwitches
+[       OK ] GetSwitchValueTest.ReadsSwitches (0 ms)
+[ RUN      ] GetSwitchValueTest.IgnoresSwitchTextInOtherArguments
+[       OK ] GetSwitchValueTest.IgnoresSwitchTextInOtherArguments (0 ms)
+[----------] 2 tests from GetSwitchValueTest (0 ms total)
+
+[----------] 2 tests from LauncherWaitsForBrowserTest
+[ RUN      ] LauncherWaitsForBrowserTest.NotForAPerson
+[       OK ] LauncherWaitsForBrowserTest.NotForAPerson (0 ms)
+[ RUN      ] LauncherWaitsForBrowserTest.ForAProgram
+[       OK ] LauncherWaitsForBrowserTest.ForAProgram (0 ms)
+[----------] 2 tests from LauncherWaitsForBrowserTest (0 ms total)
+
+[----------] 4 tests from ParseKeyComboTest
+[ RUN      ] ParseKeyComboTest.ReadsModifiersInAnyCase
+[       OK ] ParseKeyComboTest.ReadsModifiersInAnyCase (0 ms)
+[ RUN      ] ParseKeyComboTest.ReadsNamedKeys
+[       OK ] ParseKeyComboTest.ReadsNamedKeys (0 ms)
+[ RUN      ] ParseKeyComboTest.IgnoresSpacesAroundKeys
+[       OK ] ParseKeyComboTest.IgnoresSpacesAroundKeys (0 ms)
+[ RUN      ] ParseKeyComboTest.RefusesWhatIsNoKey
+[       OK ] ParseKeyComboTest.RefusesWhatIsNoKey (0 ms)
+[----------] 4 tests from ParseKeyComboTest (0 ms total)
+
+[----------] 4 tests from AddToLicenseTextTest
+[ RUN      ] AddToLicenseTextTest.KeepsTheOtherTexts
+[       OK ] AddToLicenseTextTest.KeepsTheOtherTexts (0 ms)
+[ RUN      ] AddToLicenseTextTest.LeavesAPakWithoutTheText
+[       OK ] AddToLicenseTextTest.LeavesAPakWithoutTheText (0 ms)
+[ RUN      ] AddToLicenseTextTest.LeavesAnEmptyPak
+[       OK ] AddToLicenseTextTest.LeavesAnEmptyPak (0 ms)
+[ RUN      ] AddToLicenseTextTest.LeavesABrokenPak
+[       OK ] AddToLicenseTextTest.LeavesABrokenPak (0 ms)
+[----------] 4 tests from AddToLicenseTextTest (0 ms total)
+
+[----------] 4 tests from ImpulseProgress
+[ RUN      ] ImpulseProgress.StartsAndEndsAtTheEnds
+[       OK ] ImpulseProgress.StartsAndEndsAtTheEnds (0 ms)
+[ RUN      ] ImpulseProgress.RunsAheadOfALineEarlyOn
+[       OK ] ImpulseProgress.RunsAheadOfALineEarlyOn (0 ms)
+[ RUN      ] ImpulseProgress.NeverGoesBackwards
+[       OK ] ImpulseProgress.NeverGoesBackwards (0 ms)
+[ RUN      ] ImpulseProgress.FramesAddUpToTheDistance
+[       OK ] ImpulseProgress.FramesAddUpToTheDistance (0 ms)
+[----------] 4 tests from ImpulseProgress (0 ms total)
+
+[----------] 3 tests from BiasDelta
+[ RUN      ] BiasDelta.LeavesOtherStepsAlone
+[       OK ] BiasDelta.LeavesOtherStepsAlone (0 ms)
+[ RUN      ] BiasDelta.MovesWholeNotchesOffTheNotch
+[       OK ] BiasDelta.MovesWholeNotchesOffTheNotch (0 ms)
+[ RUN      ] BiasDelta.NeverReturnsAWholeNotch
+[       OK ] BiasDelta.NeverReturnsAWholeNotch (0 ms)
+[----------] 3 tests from BiasDelta (0 ms total)
+
+[----------] 1 test from WheelUnitsPerPixel
+[ RUN      ] WheelUnitsPerPixel.MatchesChromesNotch
+[       OK ] WheelUnitsPerPixel.MatchesChromesNotch (0 ms)
+[----------] 1 test from WheelUnitsPerPixel (0 ms total)
+
+[----------] 2 tests from NotchPixels
+[ RUN      ] NotchPixels.TakesAShareOfTheVisibleScroller
+[       OK ] NotchPixels.TakesAShareOfTheVisibleScroller (0 ms)
+[ RUN      ] NotchPixels.CapsAtTheViewRatioAndFallsBackWithoutMetrics
+[       OK ] NotchPixels.CapsAtTheViewRatioAndFallsBackWithoutMetrics (0 ms)
+[----------] 2 tests from NotchPixels (0 ms total)
+
+[----------] 1 test from AccumulateDistance
+[ RUN      ] AccumulateDistance.KeepsWhatEarlierNotchesStillOwed
+[       OK ] AccumulateDistance.KeepsWhatEarlierNotchesStillOwed (0 ms)
+[----------] 1 test from AccumulateDistance (0 ms total)
+
+[----------] 9 tests from ClosingTabsTest
+[ RUN      ] ClosingTabsTest.ATabThatSlidesOutIsNotOpen
+[       OK ] ClosingTabsTest.ATabThatSlidesOutIsNotOpen (0 ms)
+[ RUN      ] ClosingTabsTest.ATabStillThereMuchLaterStayed
+[       OK ] ClosingTabsTest.ATabStillThereMuchLaterStayed (0 ms)
+[ RUN      ] ClosingTabsTest.TheOnlySelectedTabIsOpen
+[       OK ] ClosingTabsTest.TheOnlySelectedTabIsOpen (0 ms)
+[ RUN      ] ClosingTabsTest.OnlyTheLastOfSeveralSelectedTabsIsOpen
+[       OK ] ClosingTabsTest.OnlyTheLastOfSeveralSelectedTabsIsOpen (0 ms)
+[ RUN      ] ClosingTabsTest.AClosingTabOfAnotherWindowIsNoneOfThisOne
+[       OK ] ClosingTabsTest.AClosingTabOfAnotherWindowIsNoneOfThisOne (0 ms)
+[ RUN      ] ClosingTabsTest.AClosingHorizontalTabPassesTheClickOn
+[       OK ] ClosingTabsTest.AClosingHorizontalTabPassesTheClickOn (0 ms)
+[ RUN      ] ClosingTabsTest.TheLastTabHasNoneToPassTheClickOnTo
+[       OK ] ClosingTabsTest.TheLastTabHasNoneToPassTheClickOnTo (0 ms)
+[ RUN      ] ClosingTabsTest.AClosingVerticalTabIgnoresTheClick
+[       OK ] ClosingTabsTest.AClosingVerticalTabIgnoresTheClick (0 ms)
+[ RUN      ] ClosingTabsTest.TabsWithoutAnIdStayOpen
+[       OK ] ClosingTabsTest.TabsWithoutAnIdStayOpen (0 ms)
+[----------] 9 tests from ClosingTabsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 46 tests from 12 test suites ran. (1 ms total)
+[  PASSED  ] 46 tests.

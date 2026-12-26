@@ -1,0 +1,109 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.13.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+-- The C compiler identification is Clang 23.1.7 with MSVC-like command-line
+-- The CXX compiler identification is Clang 23.1.7 with MSVC-like command-line
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: D:/a/_temp/llvm/bin/clang-cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: D:/a/_temp/llvm/bin/clang-cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Chrome++ build version: scroll-ci
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Configuring done (6.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/chrome_plus/chrome_plus/build/ninja-x64
+[1/79] Scanning "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx" for CXX dependencies
+[2/79] Scanning "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\modules\std.compat.ixx" for CXX dependencies
+[3/79] Scanning "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\modules\std.ixx" for CXX dependencies
+[4/79] Scanning "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\modules\std.ixx" for CXX dependencies
+[5/79] Generating CXX dyndep file CMakeFiles\@cmake_cxx_std@synth_0.dir\MinSizeRel\CXX.dd
+[6/79] Generating CXX dyndep file CMakeFiles\@cmake_cxx_std@synth_1.dir\MinSizeRel\CXX.dd
+[7/79] Scanning D:\a\chrome_plus\chrome_plus\detours\src\modules.cpp for CXX dependencies
+[8/79] Scanning D:\a\chrome_plus\chrome_plus\detours\src\image.cpp for CXX dependencies
+[9/79] Scanning D:\a\chrome_plus\chrome_plus\detours\src\disasm.cpp for CXX dependencies
+[10/79] Scanning D:\a\chrome_plus\chrome_plus\detours\src\disolx64.cpp for CXX dependencies
+[11/79] Scanning D:\a\chrome_plus\chrome_plus\detours\src\detours.cpp for CXX dependencies
+[12/79] Generating CXX dyndep file CMakeFiles\detours.dir\MinSizeRel\CXX.dd
+[13/79] Scanning D:\a\chrome_plus\chrome_plus\src\aboutpage.cc for CXX dependencies
+[14/79] Scanning D:\a\chrome_plus\chrome_plus\src\command_line.cc for CXX dependencies
+[15/79] Scanning D:\a\chrome_plus\chrome_plus\src\chromewindow.cc for CXX dependencies
+[16/79] Scanning D:\a\chrome_plus\chrome_plus\src\chrome++.cc for CXX dependencies
+[17/79] Scanning D:\a\chrome_plus\chrome_plus\src\config.cc for CXX dependencies
+[18/79] Scanning D:\a\chrome_plus\chrome_plus\src\debuglog.cc for CXX dependencies
+[19/79] Scanning D:\a\chrome_plus\chrome_plus\src\appid.cc for CXX dependencies
+[20/79] Scanning D:\a\chrome_plus\chrome_plus\src\green.cc for CXX dependencies
+[21/79] Scanning D:\a\chrome_plus\chrome_plus\src\hijack.cc for CXX dependencies
+[22/79] Scanning D:\a\chrome_plus\chrome_plus\src\diagnostics.cc for CXX dependencies
+[23/79] Scanning D:\a\chrome_plus\chrome_plus\src\hooks.cc for CXX dependencies
+[24/79] Scanning D:\a\chrome_plus\chrome_plus\src\ini.cc for CXX dependencies
+[25/79] Scanning D:\a\chrome_plus\chrome_plus\src\inputhook.cc for CXX dependencies
+[26/79] Scanning D:\a\chrome_plus\chrome_plus\src\keycombo.cc for CXX dependencies
+[27/79] Scanning D:\a\chrome_plus\chrome_plus\src\hovertab.cc for CXX dependencies
+[28/79] Scanning D:\a\chrome_plus\chrome_plus\src\localepak.cc for CXX dependencies
+[29/79] Scanning D:\a\chrome_plus\chrome_plus\src\hotkey.cc for CXX dependencies
+[30/79] Scanning D:\a\chrome_plus\chrome_plus\src\keymapping.cc for CXX dependencies
+[31/79] Scanning D:\a\chrome_plus\chrome_plus\src\policies.cc for CXX dependencies
+[32/79] Scanning D:\a\chrome_plus\chrome_plus\src\portable.cc for CXX dependencies
+[33/79] Scanning D:\a\chrome_plus\chrome_plus\src\postkey.cc for CXX dependencies
+[34/79] Scanning D:\a\chrome_plus\chrome_plus\src\scrollpersonality.cc for CXX dependencies
+[35/79] Scanning D:\a\chrome_plus\chrome_plus\src\tabbookmark.cc for CXX dependencies
+[36/79] Scanning D:\a\chrome_plus\chrome_plus\src\tabstrip.cc for CXX dependencies
+[37/79] Scanning D:\a\chrome_plus\chrome_plus\src\uia.cc for CXX dependencies
+[38/79] Scanning D:\a\chrome_plus\chrome_plus\src\update.cc for CXX dependencies
+[39/79] Scanning D:\a\chrome_plus\chrome_plus\src\upgradenotification.cc for CXX dependencies
+[40/79] Scanning D:\a\chrome_plus\chrome_plus\src\userdatadir.cc for CXX dependencies
+[41/79] Scanning D:\a\chrome_plus\chrome_plus\src\utils.cc for CXX dependencies
+[42/79] Generating CXX dyndep file CMakeFiles\chrome_plus.dir\MinSizeRel\CXX.dd
+[43/79] Building CXX object CMakeFiles\detours.dir\MinSizeRel\detours\src\disasm.cpp.obj
+[44/79] Building CXX object CMakeFiles\detours.dir\MinSizeRel\detours\src\modules.cpp.obj
+[45/79] Building CXX object CMakeFiles\detours.dir\MinSizeRel\detours\src\detours.cpp.obj
+[46/79] Building CXX object CMakeFiles\detours.dir\MinSizeRel\detours\src\image.cpp.obj
+[47/79] Building CXX object CMakeFiles\detours.dir\MinSizeRel\detours\src\disolx64.cpp.obj
+[48/79] Building RC object CMakeFiles\chrome_plus.dir\MinSizeRel\src\chrome++.rc.res
+[49/79] Linking CXX static library MinSizeRel\detours.lib
+[50/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\chromewindow.cc.obj
+[51/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\aboutpage.cc.obj
+[52/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\chrome++.cc.obj
+[53/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\config.cc.obj
+[54/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\appid.cc.obj
+[55/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\command_line.cc.obj
+[56/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\debuglog.cc.obj
+[57/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\green.cc.obj
+[58/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\hijack.cc.obj
+[59/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\diagnostics.cc.obj
+[60/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\hooks.cc.obj
+[61/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\ini.cc.obj
+[62/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\hovertab.cc.obj
+[63/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\inputhook.cc.obj
+[64/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\keycombo.cc.obj
+[65/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\localepak.cc.obj
+[66/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\hotkey.cc.obj
+[67/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\keymapping.cc.obj
+[68/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\policies.cc.obj
+[69/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\postkey.cc.obj
+[70/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\portable.cc.obj
+[71/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\scrollpersonality.cc.obj
+[72/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\tabbookmark.cc.obj
+[73/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\tabstrip.cc.obj
+[74/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\uia.cc.obj
+[75/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\userdatadir.cc.obj
+[76/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\update.cc.obj
+[77/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\upgradenotification.cc.obj
+[78/79] Building CXX object CMakeFiles\chrome_plus.dir\MinSizeRel\src\utils.cc.obj
+[79/79] Linking CXX shared library MinSizeRel\version.dll
+
+Build output: D:\a\chrome_plus\chrome_plus\out\x64\release
