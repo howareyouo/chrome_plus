@@ -227,6 +227,7 @@ add_executable(chrome_plus_tests EXCLUDE_FROM_ALL
   tests/command_line_test.cc
   tests/keycombo_test.cc
   tests/localepak_test.cc
+  tests/scrollpersonality_test.cc
   tests/tabstrip_test.cc
 )
 target_include_directories(chrome_plus_tests PRIVATE src)

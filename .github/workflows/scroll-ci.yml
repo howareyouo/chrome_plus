@@ -1,13 +1,15 @@
 name: Scroll Personality CI
 
 # Chrome++ builds on push already, but its log stays inside the run. This builds
-# the same x64 DLL for the scroll personality and puts the log and the DLL on
-# the `ci-out` branch, where the log can be read without the API.
+# the same x64 DLL for the scroll personality, runs the unit tests, and puts the
+# logs and the DLL on the `ci-out` branch, where they can be read without the
+# API.
 
 on:
   push:
     paths:
       - "src/**"
+      - "tests/scrollpersonality_test.cc"
       - "CMakeLists.txt"
       - ".github/workflows/scroll-ci.yml"
   workflow_dispatch:
@@ -36,14 +38,25 @@ jobs:
           .\build.cmd x64 release "version=scroll-ci" *>&1 | Tee-Object -FilePath build.log
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Show Build Log
+      - name: Build And Run Unit Tests
+        shell: pwsh
+        run: |
+          .\build.cmd x64 release test norun "version=scroll-ci" *>&1 | Tee-Object -FilePath test.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & build\ninja-x64\MinSizeRel\chrome_plus_tests.exe *>&1 | Tee-Object -FilePath test.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Show Logs
         if: always()
         shell: pwsh
         run: |
-          if (Test-Path build.log) {
-            Get-Content build.log -Tail 150
-          } else {
-            Write-Host "build.log was not written"
+          foreach ($name in @("build.log", "test.log")) {
+            Write-Host "===== $name ====="
+            if (Test-Path $name) {
+              Get-Content $name -Tail 80
+            } else {
+              Write-Host "$name was not written"
+            }
           }
 
       - name: Upload Build Artifacts
@@ -53,7 +66,7 @@ jobs:
           name: version-x64-scroll
           path: out/x64/release/*
 
-      - name: Publish Log And DLL
+      - name: Publish Logs And DLL
         if: always()
         shell: pwsh
         run: |
@@ -62,11 +75,13 @@ jobs:
           git rm -r --cached . --quiet
           New-Item -ItemType Directory -Force -Path picked | Out-Null
           if (Test-Path build.log) { Copy-Item build.log picked\build.log }
+          if (Test-Path test.log) { Copy-Item test.log picked\test.log }
           if (Test-Path out\x64\release\version.dll) {
             Copy-Item out\x64\release\version.dll picked\version.dll
           }
           Copy-Item picked\* . -Force
-          if (Test-Path build.log) { git add -f build.log }
-          if (Test-Path version.dll) { git add -f version.dll }
+          foreach ($name in @("build.log", "test.log", "version.dll")) {
+            if (Test-Path $name) { git add -f $name }
+          }
           git commit -m "ci: log of $env:GITHUB_SHA"
           git push -f origin HEAD:ci-out
