@@ -30,10 +30,6 @@ using Microsoft::WRL::ComPtr;
 constexpr wchar_t kBrowserWindowClass[] = L"Chrome_WidgetWin_1";
 constexpr wchar_t kRenderHostWindowClass[] = L"Chrome_RenderWidgetHostHWND";
 
-// Chrome scrolls 100 pixels for a wheel notch of 120, which is what turns
-// pixels into the wheel units the messages below carry.
-constexpr double kWheelUnitsPerPixel = 120.0 / 100.0;
-
 // The numbers of a renderer stay fresh this long after its last wheel message.
 constexpr ULONGLONG kFreshMs = 3000;
 // Renderer hosts appear and vanish as tabs and frames come and go.
@@ -55,8 +51,8 @@ struct Host {
 };
 
 // One wheel message turned into an animation. `distance` and `sent` are wheel
-// units: 120 of them make a notch, and `carry` holds the fraction of a unit
-// that a single message cannot express.
+// units, and `carry` holds the fraction of a unit that a single message cannot
+// express.
 struct Animation {
   HWND window = nullptr;
   LPARAM lparam = 0;
@@ -110,12 +106,6 @@ const Settings& GetSettings() {
   return settings;
 }
 
-// Chromium's impulse curve: quick at the start, easing out. A `power` above 1
-// makes the last pixels slow enough to read as a stop rather than a jump.
-double ImpulseProgress(double progress, double power) {
-  return 1.0 - std::pow(1.0 - progress, power);
-}
-
 // Returns the window procedure to pass messages to, and copies what the worker
 // last read for `window` into `metrics`.
 WNDPROC OriginalProc(HWND window, Metrics* metrics) {
@@ -149,13 +139,7 @@ void SendStep(Animation& animation, double units) {
   if (whole == 0) {
     return;
   }
-  long delta = whole;
-  // A message that carries a whole notch would come back to this window
-  // procedure as a new scroll; a unit either way keeps it out.
-  if (delta % WHEEL_DELTA == 0) {
-    delta += delta > 0 ? 1 : -1;
-  }
-  delta = std::clamp<long>(delta, -32768, 32767);
+  const long delta = std::clamp<long>(BiasDelta(whole), -32768, 32767);
   ::PostMessageW(animation.window, WM_MOUSEWHEEL,
                  MAKEWPARAM(0, static_cast<WORD>(static_cast<short>(delta))),
                  animation.lparam);
@@ -165,7 +149,7 @@ void SendStep(Animation& animation, double units) {
 bool ShouldStartScroll(int delta) {
   // A touchpad sends less than a notch per message, and Chrome animates those
   // itself already.
-  if (delta == 0 || delta % WHEEL_DELTA != 0) {
+  if (delta == 0 || delta % kWheelDelta != 0) {
     return false;
   }
   // Ctrl turns the wheel into zoom, and Shift into sideways scrolling.
@@ -196,7 +180,7 @@ void StartScroll(HWND window,
     pixels_per_notch = std::max(pixels_per_notch, settings.min_pixels);
   }
 
-  const double notches = static_cast<double>(delta) / WHEEL_DELTA;
+  const double notches = static_cast<double>(delta) / kWheelDelta;
   const double distance = notches * pixels_per_notch * kWheelUnitsPerPixel;
 
   std::lock_guard<std::mutex> lock(g_mutex);
