@@ -1,5 +1,9 @@
 #include "scrollpersonality.h"
 
+// windows.h defines `min` and `max` as macros, which would take `std::clamp`
+// and `std::min` apart.
+#define NOMINMAX
+
 #include <uiautomation.h>
 #include <wrl/client.h>
 
@@ -186,9 +190,9 @@ void StartScroll(HWND window,
   if (settings.percent > 0 && fresh) {
     pixels_per_notch = settings.percent * metrics.scroller_height;
     // A notch that jumps most of the page reads as a page down rather than
-    // a scroll, so the animation keeps at least part of it in view.
-    pixels_per_notch =
-        std::min(pixels_per_notch, metrics.view_height * settings.max_view_ratio);
+    // a scroll, so the animation keeps part of the scroller in view.
+    pixels_per_notch = std::min(pixels_per_notch,
+                                metrics.view_height * settings.max_view_ratio);
     pixels_per_notch = std::max(pixels_per_notch, settings.min_pixels);
   }
 
@@ -221,10 +225,24 @@ LRESULT CALLBACK RenderHostProc(HWND window,
 
 void SubclassRenderHost(HWND window) {
   std::lock_guard<std::mutex> lock(g_mutex);
-  for (const Host& host : g_hosts) {
-    if (host.window == window) {
+  for (Host& host : g_hosts) {
+    if (host.window != window) {
+      continue;
+    }
+    // Chrome puts its own procedure back after a renderer swap, so taking the
+    // hook again is what keeps the animation on that tab.
+    const LONG_PTR current_proc = ::GetWindowLongPtrW(window, GWLP_WNDPROC);
+    if (current_proc == reinterpret_cast<LONG_PTR>(&RenderHostProc)) {
       return;
     }
+    ::SetLastError(0);
+    if (::SetWindowLongPtrW(window, GWLP_WNDPROC,
+                            reinterpret_cast<LONG_PTR>(&RenderHostProc)) == 0 &&
+        ::GetLastError() != 0) {
+      return;
+    }
+    host.original_proc = reinterpret_cast<WNDPROC>(current_proc);
+    return;
   }
 
   ::SetLastError(0);
@@ -238,8 +256,7 @@ void SubclassRenderHost(HWND window) {
   g_hosts.push_back(
       Host{window, reinterpret_cast<WNDPROC>(previous_proc), Metrics{}});
   DebugLog(L"Scroll: subclassed renderer host {}",
-           static_cast<unsigned long long>(
-               static_cast<ULONG_PTR>(reinterpret_cast<ULONG_PTR>(window))));
+           static_cast<unsigned long long>(reinterpret_cast<ULONG_PTR>(window)));
 }
 
 bool IsBrowserWindow(HWND window) {
