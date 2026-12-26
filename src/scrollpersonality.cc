@@ -341,9 +341,9 @@ void ReadMetrics(IUIAutomation* automation, HWND window) {
 
   // Only a scroller that can move vertically counts. Its bounding rectangle
   // is the visible height, which is what the wheel percentage is taken of.
-  VARIANT_BOOL vertically_scrollable = VARIANT_FALSE;
+  BOOL vertically_scrollable = FALSE;
   if (FAILED(pattern->get_CurrentVerticallyScrollable(&vertically_scrollable)) ||
-      vertically_scrollable != VARIANT_TRUE) {
+      !vertically_scrollable) {
     return;
   }
 
